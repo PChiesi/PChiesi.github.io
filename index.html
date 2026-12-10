@@ -1,360 +1,425 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Histórico de alterações · Pedro</title>
-<meta name="description" content="Tudo o que mudou nas ferramentas do Pedro, do mais recente para o mais antigo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedro Chiesi apps</title>
+<meta name="claude:search" content="A portfolio website that showcases ten open-source work tools from GitHub in a fantasy paper-cut sunset world. A layered animated landscape with floating islands, flying paper cranes and fireflies opens the page; each app is a holographic postage stamp that tilts under the pointer and opens into a postcard with features, stack and links. English and Portuguese text, category filters and screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f6f7f4; --card:#ffffff; --ink:#17201b; --muted:#5d6a62; --line:#e3e7e1;
-  --soft:#eef1ec; --accent:#006729; --accent-2:#65A518;
-  --h0:#e8ece6; --h1:#c6e2b0; --h2:#8cc56a; --h3:#4f9a3a; --h4:#1f6b2b;
-  --shadow:0 1px 2px rgba(20,30,25,.05),0 8px 24px rgba(20,30,25,.06);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0d1310; --card:#141c18; --ink:#e7ece8; --muted:#97a59c; --line:#25302a;
-    --soft:#1a241f; --accent:#5cc27a; --accent-2:#9bd35a;
-    --h0:#1b2520; --h1:#1f4a2c; --h2:#2c7a3f; --h3:#47a95a; --h4:#8fe08f;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+/* VOICE occasion: a maker's portfolio told as a fairy tale at dusk, playful in the picture, exact in the facts
+   IDEA a paper-cut sunset world where office paperwork turns into cranes, and every app is a postage stamp sent from it
+   PICTURE full-bleed layered paper landscape with a rising sun, floating island workshops, cranes and fireflies, moving with pointer and scroll
+   COLOUR dusk indigo #1b1840, sunset coral #ff7a6b, honey #ffc56b, hill plum #6b2f63, stamp paper #fff8f0, seal red #e23a57
+   TYPE Unbounded 800 display + Figtree text
+   LAYOUT headline in the open sky top-left, landscape below; stamps in a wrapping grid; postcard opens over the page; phone stacks */
+:root{color-scheme:dark;--bg:#1b1840;--deep:#120f2e;--ink:#fff6ee;--mute:#c9bfdc;--coral:#ff7a6b;--honey:#ffc56b;--plum:#6b2f63;--paper:#fff8f0;--pink:#ffb3b8;--seal:#e23a57;--pink-ink:#2a1838}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-
-/* Cabeçalho */
-header.hero{position:relative;overflow:hidden;padding:56px 0 40px;
-  background:radial-gradient(1200px 400px at 85% -20%,rgba(101,165,24,.22),transparent 60%),
-             radial-gradient(900px 380px at -10% 0%,rgba(0,103,41,.18),transparent 60%)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);
-  background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:999px;box-shadow:var(--shadow)}
-.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 0 rgba(101,165,24,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(101,165,24,0)}100%{box-shadow:0 0 0 0 rgba(101,165,24,0)}}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 10px}
-.lead{font-size:17px;color:var(--muted);max-width:620px;margin:0}
-
-/* Números */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.1}
-.stat span{font-size:13px;color:var(--muted)}
-
-section{margin:28px 0}
-h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-
-/* Mapa de calor */
-.heat-wrap{overflow-x:auto;padding-bottom:4px}
-.heat{--cell:14px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--cell));gap:4px;width:max-content}
-.heat i{width:var(--cell);height:var(--cell);border-radius:4px;background:var(--h0);display:block}
-.heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
-.heat i.out{visibility:hidden}
-.heat i.today{outline:2px solid var(--accent);outline-offset:1px}
-.months{display:grid;grid-auto-flow:column;gap:4px;width:max-content;font-size:12px;color:var(--muted);margin-bottom:6px}
-.months span{width:var(--cell,14px);white-space:nowrap;overflow:visible}
-.legend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-top:10px;justify-content:flex-end}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-
-/* Ferramentas */
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.tool{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);overflow:hidden}
-.tool::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
-.tool h3{margin:4px 0 2px;font-size:15px}
-.tool p{margin:0 0 10px;color:var(--muted);font-size:13px;min-height:2.6em}
-.tool .meta{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
-.tool .meta b{font-size:20px;color:var(--ink)}
-.tool .links{display:flex;gap:8px;margin-top:12px}
-.btn{font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
-.btn:hover{border-color:var(--c,var(--accent))}
-.btn.primary{background:var(--c);border-color:var(--c);color:#fff}
-.bar{height:6px;border-radius:999px;background:var(--soft);margin-top:8px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--c);border-radius:999px}
-
-/* Filtros */
-.filters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
-  padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
-.chip{cursor:pointer;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.chip[aria-pressed="false"]{opacity:.45}
-.chip:focus-visible,.search:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.search{flex:1;min-width:200px;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-
-/* Linha do tempo */
-.month-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:28px 0 8px}
-.day{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.day:first-of-type{border-top:0}
-.day-label{font-size:13px;color:var(--muted);padding-top:2px}
-.day-label b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em;line-height:1}
-.items{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.item{position:relative;padding:4px 0 10px 18px}
-.item::before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
-.item .msg{font-weight:500}
-.item .sub{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:2px}
-.tag{font-weight:600;color:var(--c)}
-.item a.sha{font-family:ui-monospace,Consolas,monospace;text-decoration:none;border-bottom:1px dotted var(--muted)}
-.item a.sha:hover{color:var(--accent)}
-mark{background:rgba(101,165,24,.3);color:inherit;border-radius:3px;padding:0 1px}
-.empty{color:var(--muted);text-align:center;padding:40px 0}
-.more{display:block;margin:20px auto 0;font:inherit;font-weight:600;cursor:pointer;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-
-footer{color:var(--muted);font-size:13px;padding:40px 0 56px;border-top:1px solid var(--line);margin-top:40px}
-.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1.2s infinite;margin:10px 0}
-@keyframes sh{to{background-position:-200% 0}}
-
-@media (max-width:720px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .day{grid-template-columns:1fr;gap:6px}
-  .day-label b{display:inline;font-size:16px;margin-right:6px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:Unbounded,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px;text-wrap:balance}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:30;padding:12px max(5vw,16px);transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:color-mix(in srgb,var(--deep) 72%,transparent);backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.nav nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500}
+.nav nav a:hover{background:rgba(255,255,255,.1)}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)}
+.lang button{font:700 14px Figtree,sans-serif;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--paper);color:var(--pink-ink)}
+@media(max-width:720px){.nav nav{display:none}}
+</style>
+<header class="nav" id="nav">
   <div class="wrap">
-    <span class="eyebrow"><span class="pulse"></span><span id="fonte">Carregando…</span></span>
-    <h1>Histórico de alterações</h1>
-    <p class="lead">Tudo o que mudou nas minhas ferramentas, do mais recente para o mais antigo. A página lê o GitHub a cada visita, então está sempre em dia.</p>
-    <div class="stats">
-      <div class="stat"><b id="s-total">–</b><span>alterações</span></div>
-      <div class="stat"><b id="s-tools">–</b><span>ferramentas</span></div>
-      <div class="stat"><b id="s-dias">–</b><span>dias com entregas</span></div>
-      <div class="stat"><b id="s-ultima">–</b><span>última alteração</span></div>
-    </div>
+    <a class="brand disp" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff7a6b"/><path d="M6 25 L20 12 L34 25 L22 22 L20 30 L18 22Z" fill="#fff8f0"/></svg>Pedro Chiesi</a>
+    <nav aria-label="Seções"><a href="#apps" data-t="navApps">Apps</a><a href="#telas" data-t="navFeat">Telas</a><a href="#como" data-t="navHow">Como são feitos</a><a href="#sobre" data-t="navAbout">Sobre</a><a href="historico/" data-t="navLog">Histórico</a></nav>
+    <div class="lang" role="group" aria-label="Idioma"><button id="l-pt" aria-pressed="true">PT</button><button id="l-en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
-<main class="wrap">
-  <section>
-    <h2>Ritmo de entregas</h2>
+<style>
+.hero{position:relative;min-height:min(100svh,940px);overflow:hidden;background:linear-gradient(180deg,#221d55 0%,#5a2f73 34%,#c24f6e 58%,#ff8a6b 74%,#ffc56b 88%);isolation:isolate}
+.layer{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sun{transform-origin:center;animation:rise 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(220px);opacity:0}to{transform:none;opacity:1}}
+.cloud{animation:drift 60s linear infinite}
+.cloud.b{animation-duration:90s;animation-direction:reverse}
+@keyframes drift{from{transform:translateX(-6%)}50%{transform:translateX(6%)}to{transform:translateX(-6%)}}
+.isle{animation:bob 7s ease-in-out infinite}
+.isle.b{animation-duration:9s;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.win{animation:flick 3s steps(2) infinite}
+@keyframes flick{50%{opacity:.55}}
+.crane{position:absolute;width:clamp(46px,5vw,74px);left:-10%;animation:fly 26s linear infinite;offset-rotate:0deg}
+.crane svg{width:100%;animation:flap .9s ease-in-out infinite alternate;transform-origin:50% 60%}
+.crane.c2{top:30%;animation-duration:34s;animation-delay:-12s;width:clamp(34px,3.4vw,52px)}
+.crane.c1{top:20%}
+.crane.c3{top:44%;animation-duration:42s;animation-delay:-28s;width:clamp(28px,2.6vw,40px)}
+@keyframes fly{from{transform:translate(0,0)}25%{transform:translate(30vw,-40px)}50%{transform:translate(60vw,20px)}75%{transform:translate(90vw,-30px)}to{transform:translate(125vw,0)}}
+@keyframes flap{to{transform:scaleY(.72) rotate(-4deg)}}
+.htext{position:relative;z-index:5;padding-top:clamp(110px,16vh,170px)}
+.hero h1{font-size:clamp(38px,6.2vw,84px);margin:0;max-width:13ch;text-wrap:balance;text-shadow:0 4px 30px rgba(40,10,60,.35)}
+.hero h1 .w{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + .3s)}
+@keyframes up{from{transform:translateY(.6em) rotate(4deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.lede{font-size:clamp(17px,1.5vw,20px);max-width:46ch;margin:20px 0 26px;animation:up 1s .9s both}
+.figs{display:flex;gap:12px;flex-wrap:wrap;animation:up 1s 1.1s both}
+.fig{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25)}
+.fig b{font:800 22px Unbounded,sans-serif;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--pink-ink)}
+.fig span{font-size:15px;line-height:1.25;max-width:16ch}
+.scrollcue{position:absolute;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);width:28px;height:44px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+@media(max-width:600px){.hero{min-height:860px}.fig span{font-size:14px}}
+</style>
+<section class="hero" id="top">
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <svg class="layer" data-d="0.08" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a6b" stop-opacity="0"/></radialGradient></defs>
+    <g class="sun"><circle cx="1010" cy="560" r="300" fill="url(#glow)"/><circle cx="1010" cy="560" r="118" fill="#fff1c9"/></g>
+  </svg>
+  <svg class="layer" data-d="0.14" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="cloud" fill="#ffe1d6" opacity=".55"><ellipse cx="260" cy="430" rx="190" ry="28"/><ellipse cx="330" cy="410" rx="110" ry="30"/><ellipse cx="1250" cy="380" rx="170" ry="24"/><ellipse cx="1190" cy="362" rx="90" ry="26"/></g>
+    <path d="M0 640 Q90 560 180 600 T360 570 Q470 500 560 580 T760 560 Q860 500 960 590 T1180 560 Q1300 520 1440 600 V900 H0Z" fill="#f09aa6" opacity=".8"/>
+  </svg>
+  <svg class="layer" data-d="0.24" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="isle"><g transform="translate(600 -70)"><path d="M180 420 Q260 400 340 420 Q320 470 260 520 Q200 470 180 420Z" fill="#7d3a6e"/><path d="M180 420 Q260 400 340 420 Q300 432 260 432 Q220 432 180 420Z" fill="#ffb3a0"/><rect x="232" y="352" width="44" height="70" rx="4" fill="#fff8f0"/><path d="M226 356 L254 326 L282 356Z" fill="#e23a57"/><rect class="win" x="244" y="372" width="10" height="12" fill="#ffc56b"/><rect class="win" x="258" y="392" width="10" height="12" fill="#ffc56b"/><rect x="292" y="384" width="28" height="38" rx="3" fill="#ffe6d6"/></g></g>
+    <g class="isle b"><path d="M1180 300 Q1250 285 1320 300 Q1300 340 1250 380 Q1200 340 1180 300Z" fill="#7d3a6e"/><path d="M1180 300 Q1250 285 1320 300 Q1250 312 1180 300Z" fill="#ffb3a0"/><path d="M1226 300 V238 H1262 V300" fill="#fff8f0"/><circle cx="1244" cy="232" r="20" fill="#ffc56b"/><rect class="win" x="1238" y="256" width="12" height="14" fill="#e23a57"/></g>
+    <path d="M0 700 Q160 610 320 670 T640 650 Q780 600 900 680 T1180 650 Q1320 620 1440 690 V900 H0Z" fill="#c4527a"/>
+  </svg>
+  <div class="crane c1" aria-hidden="true"><svg viewBox="0 0 80 50"><path d="M2 30 L40 22 L78 8 L52 28 L40 46 L34 28Z" fill="#fff8f0"/><path d="M40 22 L52 28 L40 46Z" fill="#ffd1c4"/><path d="M2 30 L14 24 L18 30Z" fill="#e23a57"/></svg></div>
+  <div class="crane c2" aria-hidden="true"><svg viewBox="0 0 80 50"><path d="M2 30 L40 22 L78 8 L52 28 L40 46 L34 28Z" fill="#fff8f0"/><path d="M40 22 L52 28 L40 46Z" fill="#ffd1c4"/></svg></div>
+  <div class="crane c3" aria-hidden="true"><svg viewBox="0 0 80 50"><path d="M2 30 L40 22 L78 8 L52 28 L40 46 L34 28Z" fill="#fff8f0"/><path d="M40 22 L52 28 L40 46Z" fill="#ffd1c4"/></svg></div>
+  <svg class="layer" data-d="0.4" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 770 Q200 690 380 750 T760 740 Q920 690 1080 760 T1440 740 V900 H0Z" fill="#4a2356" transform="translate(0 -10)" opacity=".5"/>
+    <path d="M0 770 Q200 690 380 750 T760 740 Q920 690 1080 760 T1440 740 V900 H0Z" fill="#6b2f63"/>
+    <g fill="#3a1a4a"><path d="M1090 752 l14 -60 l14 60Z"/><path d="M1120 756 l10 -42 l10 42Z"/><path d="M260 742 l12 -50 l12 50Z"/></g>
+  </svg>
+  <svg class="layer" data-d="0.6" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 840 Q260 770 520 830 T1040 820 Q1240 790 1440 830 V900 H0Z" fill="#1b1840"/>
+  </svg>
+  <div class="band htext"><div class="wrap">
+    <h1 class="disp" id="h1" data-t="h1">Dez apps que criei para o trabalho render mais</h1>
+    <p class="lede" data-t="lede">Ferramentas para PDFs, planejamento de projetos, testes e relatórios. A maioria abre direto no navegador, sem instalar nada e sem login. Todas têm código aberto no GitHub.</p>
+    <div class="figs" id="figs"></div>
+  </div></div>
+  <a class="scrollcue" href="#apps" aria-label="Ver os apps"></a>
+</section>
+
+<style>
+.apps{background:linear-gradient(180deg,var(--bg),#231d4f 60%,var(--bg))}
+.ahead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.ahead p{margin:0;color:var(--mute);max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--paper);color:var(--pink-ink);border-color:var(--paper)}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(18px,2.4vw,30px);margin-top:26px;perspective:1100px}
+.stamp{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;cursor:pointer;color:var(--pink-ink);background:var(--paper);padding:12px 12px 18px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .25s;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);--hole:radial-gradient(circle at center,#0000 4.5px,#000 5px);-webkit-mask:var(--hole) -7px -7px/14px 14px round,linear-gradient(#000 0 0) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat;mask:var(--hole) -7px -7px/14px 14px round,linear-gradient(#000 0 0) 7px 7px/calc(100% - 14px) calc(100% - 14px) no-repeat}
+.stamp:hover{box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.stamp:focus-visible{outline:none;box-shadow:0 0 0 4px var(--honey)}
+.art{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sky)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),transparent 40%),linear-gradient(115deg,transparent 30%,rgba(255,160,200,.5) 45%,rgba(150,220,255,.5) 55%,transparent 70%);background-size:100% 100%,220% 220%;background-position:0 0,var(--gx,50%) var(--gy,50%)}
+.stamp:hover .foil,.stamp:focus-visible .foil{opacity:1}
+.pm{position:absolute;right:8px;top:8px;width:86px;height:86px;transform:rotate(-14deg)}
+.art .pm{inset:8px 8px auto auto;width:74px;height:74px}
+.sbody{padding:14px 4px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.sname{font:800 19px/1.15 Unbounded,sans-serif;letter-spacing:-.01em}
+.sdesc{font-size:15px;line-height:1.4;color:#5b4a68}
+.sfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;font-size:14px;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--seal)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 0 var(--seal);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #e23a5700}}
+.catl{color:#6b5a78;font-weight:500}
+.empty{color:var(--mute);padding:30px 0}
+</style>
+<section class="band apps" id="apps">
+  <div class="wrap">
+    <div class="ahead">
+      <div><h2 class="disp" data-t="appsH">Os apps</h2><p data-t="appsP">Cada selo é um app. Passe o mouse para ver o brilho e clique para abrir o cartão completo.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.feat{position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(40% 50% at 20% 30%,#ff7a6b44,transparent),radial-gradient(40% 50% at 80% 60%,#ffc56b33,transparent);animation:aur 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes aur{to{transform:translate(4%,6%) scale(1.1)}}
+.feat .wrap{position:relative}
+.feat p.sub{color:var(--mute);margin:0 0 26px;max-width:56ch}
+.track{display:flex;gap:clamp(16px,2.5vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;scrollbar-width:thin}
+.slide{flex:0 0 min(86%,760px);scroll-snap-align:center;display:flex;flex-direction:column;gap:14px}
+.frame{border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 30px 70px -30px #000;transform:scale(.94);transition:transform .5s}
+.slide.on .frame{transform:none}
+.bar{display:flex;gap:7px;padding:11px 14px;background:#f3e7e0}
+.bar i{width:11px;height:11px;border-radius:50%;background:#e9b9b0}
+.bar i:first-child{background:var(--seal)}
+.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.slide h3{margin:0;font-size:24px}
+.slide p{margin:0;color:var(--mute)}
+.ctl{display:flex;gap:10px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer}
+.ctl button:hover{background:rgba(255,255,255,.18)}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band feat" id="telas">
+  <div class="wrap">
+    <div class="fhead"><div><h2 class="disp" data-t="featH">Telas de verdade</h2><p class="sub" data-t="featP">Capturas tiradas dos próprios repositórios.</p></div>
+      <div class="ctl"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Próxima">›</button></div></div>
+    <div class="track" id="track" tabindex="0" aria-label="Telas dos apps"></div>
+  </div>
+</section>
+
+<style>
+.ribbon{overflow:hidden;background:var(--coral);color:var(--pink-ink);padding:16px 0;transform:rotate(-2deg);margin:10px -2vw}
+.rtrack{display:flex;gap:34px;width:max-content;animation:mq 40s linear infinite;font:700 clamp(18px,2vw,26px) Unbounded,sans-serif}
+.rtrack span{display:flex;align-items:center;gap:34px;white-space:nowrap}
+.rtrack span::after{content:"";width:14px;height:14px;background:var(--paper);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ribbon:hover .rtrack{animation-play-state:paused}
+</style>
+<div class="ribbon" aria-label="Tecnologias usadas"><div class="rtrack" id="rtrack"></div></div>
+
+<style>
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:28px}
+.how-c{position:relative;padding:24px 22px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.how-c::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.35;filter:blur(40px)}
+.how-c b{display:block;font:800 clamp(40px,4.4vw,60px)/1 Unbounded,sans-serif;color:var(--c)}
+.how-c h3{margin:12px 0 6px;font-size:19px}
+.how-c p{margin:0;color:var(--mute);font-size:15px}
+.how-c small{display:block;margin-top:12px;font-size:14px;color:var(--ink);opacity:.8}
+@media(max-width:900px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.hgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <h2 class="disp" data-t="howH">Como são feitos</h2>
+    <div class="hgrid" id="hgrid"></div>
+  </div>
+</section>
+
+<style>
+.about{background:linear-gradient(180deg,var(--bg),#3a1f55)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about p{margin:0 0 14px;font-size:18px;max-width:58ch}
+.card{position:relative;background:var(--paper);color:var(--pink-ink);padding:clamp(24px,3vw,40px);border-radius:6px;transform:rotate(1.5deg);box-shadow:0 30px 70px -30px #000}
+.card h3{margin:0 0 10px;font-size:clamp(24px,2.6vw,34px)}
+.card p{font-size:16px;color:#5b4a68}
+.card .go{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--seal);color:#fff;font-weight:700;text-decoration:none;transition:transform .2s}
+.card .go:hover{transform:translateY(-3px)}
+.card .pm{right:-18px;top:-26px;width:110px;height:110px}
+footer{background:#3a1f55;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
+footer a{color:var(--ink)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="sobre">
+  <div class="wrap">
+    <div>
+      <h2 class="disp" data-t="aboutH">Sobre mim</h2>
+      <p data-t="about1">Sou analista de processos e projetos, com 15 anos de experiência no mercado de seguros. Escrevo especificações, mapeio processos e conduzo projetos.</p>
+      <p data-t="about2">Quando uma tarefa toma horas demais, eu crio uma ferramenta para ela. Esses apps nasceram para resolver o trabalho do meu time e viraram produtos que outras pessoas podem usar.</p>
+    </div>
     <div class="card">
-      <div class="heat-wrap"><div class="months" id="months"></div><div class="heat" id="heat"></div></div>
-      <div class="legend">menos <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> mais</div>
+      <svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#e23a57" stroke-width="3"/><circle cx="50" cy="50" r="34" fill="none" stroke="#e23a57" stroke-width="1.5"/><text x="50" y="47" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="13" fill="#e23a57">GITHUB</text><text x="50" y="62" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="10" fill="#e23a57">PChiesi</text></svg>
+      <h3 class="disp" data-t="ctaH">Veja o código</h3>
+      <p data-t="ctaP">Todos os apps desta página são públicos. Abra uma issue, faça um fork ou só experimente.</p>
+      <a class="go" href="https://github.com/PChiesi" data-t="ctaB">Abrir meu GitHub</a>
     </div>
-  </section>
-
-  <section>
-    <h2>Ferramentas</h2>
-    <div class="tools" id="tools"></div>
-  </section>
-
-  <section>
-    <h2>Linha do tempo</h2>
-    <div class="filters">
-      <div id="chips" style="display:contents"></div>
-      <input class="search" id="busca" type="search" placeholder="Buscar uma alteração…" aria-label="Buscar uma alteração">
-      <select id="periodo" aria-label="Período">
-        <option value="0">Todo o período</option>
-        <option value="7">Últimos 7 dias</option>
-        <option value="30">Últimos 30 dias</option>
-        <option value="90">Últimos 90 dias</option>
-      </select>
-    </div>
-    <div id="timeline"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:85%"></div></div>
-    <button class="more" id="mais" hidden>Mostrar mais</button>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap" id="rodape">Dados lidos do GitHub.</div>
+  </div>
+</section>
+<footer class="band" style="padding-top:0">
+  <div class="wrap"><span>Pedro Chiesi Datrino</span><span><a href="historico/" data-t="footLog">Histórico de alterações</a></span></div>
 </footer>
 
+<style>
+.vt-card{view-transition-name:postcard}
+::view-transition-old(postcard),::view-transition-new(postcard){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+dialog{border:0;padding:0;background:none;color:var(--pink-ink);max-width:min(980px,94vw);width:100%;max-height:92svh}
+dialog::backdrop{background:rgba(14,10,36,.72);backdrop-filter:blur(8px)}
+.post{position:relative;background:var(--paper);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:auto;max-height:92svh;animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(30px) rotate(-2deg);opacity:0}}
+.post .art{aspect-ratio:auto;min-height:280px}
+.post .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.pinfo{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;border-left:2px dashed #e7cfc6}
+.pinfo h3{margin:0;font-size:clamp(24px,2.8vw,34px)}
+.pinfo p{margin:0;color:#5b4a68}
+.pinfo ul{margin:0;padding-left:1.1em}
+.pinfo li{margin-bottom:6px}
+.pinfo h4{margin:6px 0 0;font-size:15px;color:#8a6f86}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;background:#f6e6df;padding:4px 12px;border-radius:999px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--pink-ink)}
+.btn.red{background:var(--seal);border-color:var(--seal);color:#fff}
+.close{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--pink-ink);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:720px){.post{grid-template-columns:1fr}.pinfo{border-left:0;border-top:2px dashed #e7cfc6}.post .art{min-height:220px}}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="post vt-card" id="post"></div></dialog>
+
 <script>
-// ===== Configuração: para incluir uma ferramenta, acrescente uma linha aqui =====
-const DONO = 'PChiesi';
-const FERRAMENTAS = [
-  { repo: 'Roadmap-projetos',       nome: 'Roadmap de projetos',      desc: 'Cronogramas e roadmaps de projetos no navegador.', cor: '#2E6EA6' },
-  { repo: 'Gap-Analysis',           nome: 'Gap Analysis',             desc: 'Requisitos e gap analysis entre projetos.',  cor: '#D9822B' },
-  { repo: 'Excel-Ajuster',          nome: 'Excel Ajuster',            desc: 'Desmescla planilhas de cenários de teste.',        cor: '#00A3A8' },
-  { repo: 'PDF-to-Image',           nome: 'PDF para imagem',          desc: 'Transforma PDFs em imagens.',                       cor: '#65A518' },
-  { repo: 'Status-Report',          nome: 'Status Report',            desc: 'Status report simples para homologações.',          cor: '#7A4FB5' },
-  { repo: 'Validador-de-impressos', nome: 'Validador de impressos',   desc: 'Confere impressos frente à Reforma Tributária.',                cor: '#E60018' },
+{
+const GH='https://github.com/PChiesi/';
+const CATS={docs:{c:'#ff7a6b',sky:'linear-gradient(160deg,#ffd6c2,#ff9a8b)',en:'PDF & documents',pt:'PDF e documentos'},plan:{c:'#ffc56b',sky:'linear-gradient(160deg,#ffe9b8,#f7a96b)',en:'Projects & reports',pt:'Projetos e relatórios'},qa:{c:'#8fd3e8',sky:'linear-gradient(160deg,#cdeef5,#8fb8e8)',en:'Testing & data',pt:'Testes e dados'}};
+const PL={web:{en:'Web',pt:'Web'},file:{en:'HTML file',pt:'Arquivo HTML'},win:{en:'Windows',pt:'Windows'}};
+const APPS=[
+{id:'roadmap',repo:'Roadmap-projetos',name:'Roadmap de projetos',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Roadmap-projetos/',shot:'roadmap',stack:['HTML','JavaScript','Offline'],priv:0,
+ en:{d:'Project timelines and roadmaps in one HTML file.',f:['Gantt view with groups, dependencies, milestones and % done; drag a bar to move dates','Single-line view that stacks several projects on one month scale','Backward planning from a milestone date in working days','Portfolio overview: on time, at risk, late or done']},
+ pt:{d:'Cronogramas e roadmaps de projetos num único arquivo HTML.',f:['Gantt com grupos, dependências, marcos e % concluído; arraste a barra para mudar datas','Linha única com vários projetos na mesma régua de meses','Planejamento D− de trás para frente a partir de um marco, em dias úteis','Visão geral: no prazo, em atenção, atrasado ou concluído']}},
+{id:'gap',repo:'Gap-Analysis',name:'Gap Analysis',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gap-Analysis/',shot:'gap',stack:['HTML','CSS','JavaScript'],priv:0,
+ en:{d:'Requirements manager and gap analysis between projects.',f:['Allocate library requirements to projects and journeys','List, tree and block × journey map views with coverage %','Batch edit matrix with preview and undo','Generates the functional spec for IT as PDF or Word']},
+ pt:{d:'Gerenciador de requisitos e gap analysis entre projetos.',f:['Aloca requisitos da biblioteca em projetos e jornadas','Visões em lista, árvore e mapa bloco × jornada com cobertura (%)','Edição em lote em matriz, com prévia e desfazer','Gera a especificação funcional para a TI em PDF ou Word']}},
+{id:'editor',repo:'Editor-de-PDF',name:'Editor de PDF',cat:'docs',pl:'web',date:'2026-12-08',live:'https://pchiesi.github.io/Editor-de-PDF/',shot:'',stack:['Python','PyMuPDF','Pyodide','OCR'],priv:1,
+ en:{d:'Edit the text of a PDF right on the page.',f:['Change words, rewrite paragraphs keeping font, spacing and alignment','Find and replace across every page','Fixes scanned PDFs with OCR, matching paper and ink colour','Old text is truly removed, not covered by a white box']},
+ pt:{d:'Edita o texto de um PDF direto na página.',f:['Troca palavras e reescreve parágrafos mantendo fonte, espaçamento e alinhamento','Localizar e substituir em todas as páginas','Corrige PDFs escaneados com OCR, com a cor do papel e da tinta','O texto antigo é apagado de verdade, não só coberto']}},
+{id:'excel',repo:'Excel-Ajuster',name:'Excel Ajuster',cat:'qa',pl:'file',date:'2026-11-26',live:'',shot:'',stack:['JavaScript','Python','XLSX'],priv:1,
+ en:{d:'Unmerges test-scenario spreadsheets without losing data.',f:['Removes every merged cell and repeats the value in each one','Works on the .xlsx XML, so styles, comments and macros stay','Never touches the original: saves a new _ajustado file','Safety rules for sheets with formulas or validation']},
+ pt:{d:'Desmescla planilhas de cenários de teste sem perder dados.',f:['Remove todas as células mescladas e repete o dado em cada uma','Trabalha no XML do .xlsx: estilos, comentários e macros ficam','O original nunca é alterado: gera um novo arquivo _ajustado','Regras de segurança para abas com fórmulas ou validação']}},
+{id:'pdfimg',repo:'PDF-to-Image',name:'PDF-to-Image',cat:'docs',pl:'file',date:'2026-11-19',live:'',shot:'',stack:['JavaScript','pdf.js'],priv:1,
+ en:{d:'Turns a PDF into one tall image to paste in an email.',f:['Drop a PDF, pages stack one under the other','Copy image and paste into Outlook or Gmail','Or download it as PNG']},
+ pt:{d:'Transforma um PDF numa imagem só, para colar no e-mail.',f:['Solte o PDF e as páginas ficam uma embaixo da outra','Copiar imagem e colar no Outlook ou Gmail','Ou baixar em PNG']}},
+{id:'status',repo:'Status-Report',name:'Status Report',cat:'plan',pl:'web',date:'2026-11-17',live:'https://pchiesi.github.io/Status-Report/',shot:'',stack:['JavaScript','XLSX','Gráficos'],priv:0,
+ en:{d:'Status reports for user acceptance testing.',f:['Import your own test book and map its columns','Bug register with severity, owner and linked scenario','Daily notes: highlights, risks and blockers','Exports to Teams text, email HTML or PDF']},
+ pt:{d:'Status report simples para homologações.',f:['Importa o próprio caderno de testes e mapeia as colunas','Cadastro de bugs com severidade, responsável e cenário','Status do dia: destaques, riscos e impedimentos','Exporta texto para Teams, e-mail HTML ou PDF']}},
+{id:'validador',repo:'Validador-de-impressos',name:'Validador de impressos',cat:'docs',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Validador-de-impressos/',shot:'',stack:['JavaScript','Tailwind','OCR'],priv:1,
+ en:{d:'Checks printed insurance documents against Brazil’s tax reform.',f:['Scans a whole folder of PDFs, subfolders included','Rules: IOF at zero, no PIS/COFINS, CBS sentence present','Screenshot evidence of every match','OCR for scanned files, word-by-word similarity']},
+ pt:{d:'Confere documentos impressos frente à Reforma Tributária.',f:['Varre uma pasta inteira de PDFs, com subpastas','Regras: IOF zerado, sem PIS/COFINS, frase da CBS presente','Print de evidência de cada ocorrência','OCR para escaneados e similaridade palavra a palavra']}},
+{id:'pdfword',repo:'Pdf-word',name:'Conversor PDF ⇄ Word',cat:'docs',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Pdf-word/',shot:'',stack:['JavaScript','pdf.js','DOCX'],priv:1,
+ en:{d:'Converts PDF to editable Word and Word to PDF.',f:['Real Word paragraphs, not text boxes, with fonts and spacing','Detects headers, footers, table of contents and headings','Native Word tables with merged cells and borders','Images and charts placed in the text flow']},
+ pt:{d:'Converte PDF em Word editável e Word em PDF.',f:['Parágrafos normais do Word, sem caixas de texto','Reconhece cabeçalho, rodapé, sumário e títulos','Tabelas nativas com células mescladas e bordas','Imagens e gráficos na posição certa do texto']}},
+{id:'slides',repo:'Gerador-Apresenta-es',name:'Gerador de Apresentações',cat:'plan',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Gerador-Apresenta-es/',shot:'',stack:['HTML','JavaScript','Prompts'],priv:0,
+ en:{d:'Builds complete prompts for AI-made executive decks.',f:['Eight slide types, each telling the AI how to draw it','Editable charts from typed, pasted or imported data','Voice dictation and image resolution checks','Works with any AI that generates .pptx files']},
+ pt:{d:'Monta prompts completos para apresentações executivas com IA.',f:['Oito tipos de slide, cada um diz à IA como desenhar','Gráficos editáveis com dados digitados, colados ou importados','Ditado por voz e aviso de imagem em baixa resolução','Funciona em qualquer IA que gere .pptx']}},
+{id:'automassa',repo:'AutoMassa',name:'AutoMassa Studio',cat:'qa',pl:'win',date:'2026-11-08',live:'',shot:'automassa',stack:['Python','UI Automation','Excel'],priv:0,
+ en:{d:'Automates test-data creation in web and desktop systems.',f:['Map fields with one click on web pages or Windows apps','Dropdown values flow into an Excel data sheet','Generates valid CPF, CNPJ, names, dates and plates','Runs the flow with screenshots and a results dashboard']},
+ pt:{d:'Automatiza a criação de massas de dados em sistemas web e executáveis.',f:['Mapeia campos com um clique na web ou em programas Windows','Valores das listas vão para a planilha de massa','Gera CPF, CNPJ, nomes, datas e placas válidos','Executa o fluxo com prints e dashboard do resultado']}}
 ];
-const CACHE_MIN = 15;          // evita ler o GitHub de novo a cada recarga
-const POR_PAGINA = 40;         // dias mostrados antes do "Mostrar mais"
+const FEAT=['roadmap','gap','automassa'];
+const TX={
+pt:{navApps:'Apps',navFeat:'Telas',navHow:'Como são feitos',navAbout:'Sobre',navLog:'Histórico',h1:'Dez apps que criei para o trabalho render mais',lede:'Ferramentas para PDFs, planejamento de projetos, testes e relatórios. A maioria abre direto no navegador, sem instalar nada e sem login. Todas têm código aberto no GitHub.',appsH:'Os apps',appsP:'Cada selo é um app. Passe o mouse para ver o brilho e clique para abrir o cartão completo.',featH:'Telas de verdade',featP:'Capturas tiradas dos próprios repositórios.',howH:'Como são feitos',aboutH:'Sobre mim',about1:'Sou analista de processos e projetos, com 15 anos de experiência no mercado de seguros. Escrevo especificações, mapeio processos e conduzo projetos.',about2:'Quando uma tarefa toma horas demais, eu crio uma ferramenta para ela. Esses apps nasceram para resolver o trabalho do meu time e viraram produtos que outras pessoas podem usar.',ctaH:'Veja o código',ctaP:'Todos os apps desta página são públicos. Abra uma issue, faça um fork ou só experimente.',ctaB:'Abrir meu GitHub',footLog:'Histórico de alterações',
+ all:'Todos',live:'No ar',open:'Abrir app',code:'Ver código',feat:'O que faz',stk:'Feito com',runs:'Roda em',upd:'Atualizado em',figA:'apps públicos',figB:'abrem na web com um clique',figC:'tratam arquivos sem enviá-los',none:'Nenhum app nesta categoria.',close:'Fechar',mon:['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],
+ how:[['priv','#ff7a6b','Seus arquivos ficam com você','Esses apps leem PDFs e planilhas dentro do navegador e não mandam nada para servidor.'],['live','#ffc56b','Um link, sem instalar','Publicados no GitHub Pages. Abra o link e comece.'],['win','#8fd3e8','Desktop quando precisa','Para o que o navegador não faz, como comandar outros programas.'],['all','#ffb3b8','Código aberto','Código, README e histórico de cada app, públicos no GitHub.']]},
+en:{navApps:'Apps',navFeat:'Screens',navHow:"How they're built",navAbout:'About',navLog:'Changelog',h1:'Ten apps I built to make real work faster',lede:'Tools for PDFs, project planning, testing and reporting. Most open straight in the browser, with no install and no login. All of them are open source on GitHub.',appsH:'The apps',appsP:'Each stamp is an app. Hover to see it shine and click to open the full card.',featH:'Real screens',featP:'Screenshots straight from the repositories.',howH:"How they're built",aboutH:'About me',about1:"I'm a process and projects analyst with 15 years of experience in the insurance market. I write specifications, map processes and run projects.",about2:'When a task keeps eating hours, I build a tool for it. These apps started as fixes for my own team’s work and grew into products other people can use.',ctaH:'See the code',ctaP:'Every app on this page is public. Open an issue, fork one or just try it.',ctaB:'Open my GitHub',footLog:'Changelog',
+ all:'All',live:'Live',open:'Open app',code:'View code',feat:'What it does',stk:'Built with',runs:'Runs on',upd:'Updated',figA:'public apps',figB:'open on the web in one click',figC:'handle files without uploading them',none:'No apps in this category.',close:'Close',mon:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+ how:[['priv','#ff7a6b','Your files stay with you','These apps read PDFs and spreadsheets inside the browser and send nothing to a server.'],['live','#ffc56b','One link, no install','Published on GitHub Pages. Open the link and start working.'],['win','#8fd3e8','Desktop when it needs to be','For jobs a browser cannot do, like driving other programs.'],['all','#ffb3b8','Open source','Code, README and history for every app, public on GitHub.']]}
+};
+const ART={
+docs:`<svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="122" cy="34" r="16" fill="#fff1c9"/><path d="M0 98 Q40 84 80 94 T160 90 V120 H0Z" fill="#e8667a"/><g class="pg"><rect x="34" y="44" width="40" height="52" rx="3" fill="#fff8f0" transform="rotate(-10 54 70)"/><rect x="44" y="40" width="40" height="52" rx="3" fill="#fff" /><path d="M50 52h28M50 60h28M50 68h18" stroke="#e7c2c2" stroke-width="3"/></g><g class="cr"><path d="M70 40 L100 34 L132 18 L110 36 L100 52 L95 36Z" fill="#fff8f0"/><path d="M100 34 L110 36 L100 52Z" fill="#ffc7bd"/></g></svg>`,
+plan:`<svg viewBox="0 0 160 120" aria-hidden="true"><path d="M0 100 Q40 86 80 96 T160 92 V120 H0Z" fill="#e8946b"/><g class="rb"><rect x="22" y="30" width="56" height="10" rx="5" fill="#fff8f0"/><rect x="52" y="48" width="70" height="10" rx="5" fill="#e23a57"/><rect x="34" y="66" width="48" height="10" rx="5" fill="#6b2f63"/></g><path d="M126 22 V72" stroke="#6b2f63" stroke-width="3"/><path class="fl" d="M127 22 L150 30 L127 38Z" fill="#e23a57"/><circle cx="126" cy="82" r="8" fill="#fff8f0"/></svg>`,
+qa:`<svg viewBox="0 0 160 120" aria-hidden="true"><path d="M0 100 Q40 88 80 96 T160 92 V120 H0Z" fill="#6c8fd0"/><g fill="#fff8f0">${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect class="cell" style="animation-delay:${(r*5+c)*.12}s" x="${26+c*22}" y="${18+r*18}" width="18" height="14" rx="3"/>`).join('')).join('')}</g><path class="ck" d="M60 60 l12 12 l26 -28" fill="none" stroke="#e23a57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+let lang='pt',cat='all';
+try{lang=localStorage.getItem('pc-lang')||((navigator.language||'').startsWith('pt')?'pt':'en')}catch(e){}
+const $=s=>document.querySelector(s);
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const sorted=APPS.slice().sort((a,b)=>b.date.localeCompare(a.date));
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vt=fn=>document.startViewTransition&&motion?document.startViewTransition(fn):fn();
+const pm=a=>{const d=parse(a.date),T=TX[lang];return `<svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#2a1838" stroke-width="2.5" opacity=".75"/><circle cx="50" cy="50" r="31" fill="none" stroke="#2a1838" stroke-width="1.2" opacity=".75"/><text x="50" y="47" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="16" fill="#2a1838" opacity=".8">${String(d.getDate()).padStart(2,'0')} ${T.mon[d.getMonth()]}</text><text x="50" y="62" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="11" fill="#2a1838" opacity=".8">${d.getFullYear()}</text><path d="M-6 38 q8 -5 16 0 t16 0M-6 50 q8 -5 16 0 t16 0M-6 62 q8 -5 16 0 t16 0" fill="none" stroke="#2a1838" stroke-width="2" opacity=".55"/></svg>`};
 
-const $ = s => document.querySelector(s);
-const porRepo = Object.fromEntries(FERRAMENTAS.map(f => [f.repo, f]));
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dia = d => d.toLocaleDateString('sv-SE'); // AAAA-MM-DD no fuso local
-const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const SEMANA = ['dom','seg','ter','qua','qui','sex','sáb'];
+function count(el,n){if(!motion){el.textContent=n;return}let t0;const step=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function figs(){const T=TX[lang];
+ $('#figs').innerHTML=[[APPS.length,T.figA],[APPS.filter(a=>a.live).length,T.figB],[APPS.filter(a=>a.priv).length,T.figC]].map(([n,l])=>`<div class="fig"><b data-n="${n}">0</b><span>${l}</span></div>`).join('');
+ document.querySelectorAll('.fig b').forEach(b=>count(b,+b.dataset.n))}
+function chips(){const T=TX[lang];
+ const list=[['all',T.all,'#fff8f0'],...Object.keys(CATS).map(k=>[k,CATS[k][lang],CATS[k].c])];
+ $('#chips').innerHTML=list.map(([k,l,c])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}" style="--c:${c}"><i></i>${l}</button>`).join('')}
+function grid(){const T=TX[lang],list=sorted.filter(a=>cat==='all'||a.cat===cat);
+ $('#grid').innerHTML=list.length?list.map(a=>{const C=CATS[a.cat];return `<button class="stamp" data-id="${a.id}" style="view-transition-name:s-${a.id}" aria-haspopup="dialog">
+  <div class="art" style="--sky:${C.sky}">${ART[a.cat]}<div class="foil"></div>${pm(a)}</div>
+  <div class="sbody"><span class="sname">${a.name}</span><span class="sdesc">${a[lang].d}</span>
+  <span class="sfoot"><span class="catl">${C[lang]}</span>${a.live?`<span class="live">${T.live}</span>`:`<span class="catl">${PL[a.pl][lang]}</span>`}</span></div></button>`}).join(''):`<p class="empty">${T.none}</p>`}
+function feat(){const T=TX[lang];
+ $('#track').innerHTML=FEAT.map(id=>{const a=APPS.find(x=>x.id===id);return `<article class="slide"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="shots/${a.shot}.webp" alt="${a.name}" loading="lazy"></div><h3 class="disp">${a.name}</h3><p>${a[lang].d}</p></article>`}).join('');
+ const slides=[...document.querySelectorAll('.slide')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.intersectionRatio>.6)),{root:$('#track'),threshold:[.6]});slides.forEach(s=>io.observe(s))}
+function how(){const T=TX[lang];
+ const pick={priv:a=>a.priv,live:a=>a.live,win:a=>a.pl==='win',all:()=>1};
+ $('#hgrid').innerHTML=T.how.map(([k,c,h,p])=>{const names=APPS.filter(pick[k]).map(a=>a.name);return `<div class="how-c" style="--c:${c}"><b>${names.length}</b><h3>${h}</h3><p>${p}</p>${k!=='all'?`<small>${names.join(', ')}</small>`:''}</div>`}).join('');
+ const cnt={};APPS.forEach(a=>a.stack.forEach(s=>cnt[s]=(cnt[s]||0)+1));
+ const items=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(s=>`<span>${s}</span>`).join('');
+ $('#rtrack').innerHTML=items+items}
+function h1(){const el=$('#h1');el.innerHTML=TX[lang].h1.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ')}
+function texts(){const T=TX[lang];document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+ document.querySelectorAll('[data-t]').forEach(el=>{if(T[el.dataset.t])el.textContent=T[el.dataset.t]});
+ $('#l-en').setAttribute('aria-pressed',lang==='en');$('#l-pt').setAttribute('aria-pressed',lang==='pt')}
+function render(){texts();h1();figs();chips();grid();feat();how()}
 
-function relativo(d){
-  const min = Math.round((Date.now() - d) / 60000);
-  if (min < 1) return 'agora';
-  if (min < 60) return `há ${min} min`;
-  const h = Math.round(min / 60); if (h < 24) return `há ${h} h`;
-  const dd = Math.round(h / 24); if (dd === 1) return 'ontem';
-  if (dd < 30) return `há ${dd} dias`;
-  return d.toLocaleDateString('pt-BR');
+const dlg=$('#dlg');
+function openCard(id){const a=APPS.find(x=>x.id===id),T=TX[lang],L=a[lang],C=CATS[a.cat],d=parse(a.date);
+ $('#post').innerHTML=`<button class="close" id="cls" aria-label="${T.close}">×</button>
+  <div class="art" style="--sky:${C.sky}">${a.shot?`<img src="shots/${a.shot}.webp" alt="${a.name}">`:ART[a.cat]}${a.shot?'':pm(a)}</div>
+  <div class="pinfo"><h3 class="disp" id="dlg-t">${a.name}</h3><p>${L.d}</p>
+   <h4>${T.feat}</h4><ul>${L.f.map(f=>`<li>${f}</li>`).join('')}</ul>
+   <h4>${T.stk}</h4><div class="tags">${a.stack.map(s=>`<span>${s}</span>`).join('')}</div>
+   <p>${T.runs}: ${PL[a.pl][lang]}. ${T.upd} ${d.toLocaleDateString(lang==='pt'?'pt-BR':'en-GB')}.</p>
+   <div class="acts">${a.live?`<a class="btn red" href="${a.live}">${T.open}</a>`:''}<a class="btn" href="${GH+a.repo}">${T.code}</a></div></div>`;
+ $('#cls').addEventListener('click',()=>dlg.close());
+ const s=document.querySelector(`.stamp[data-id="${id}"]`);
+ if(s)s.style.viewTransitionName='postcard';$('#post').style.viewTransitionName='none';
+ vt(()=>{if(s)s.style.viewTransitionName='';$('#post').style.viewTransitionName='postcard';dlg.showModal()});
+ dlg.dataset.id=id}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;vt(()=>{chips();grid()})});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.stamp');if(b)openCard(b.dataset.id)});
+$('#grid').addEventListener('pointermove',e=>{const s=e.target.closest('.stamp');if(!s||!motion)return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;s.style.setProperty('--ry',(x-.5)*16+'deg');s.style.setProperty('--rx',(.5-y)*14+'deg');s.style.setProperty('--gx',x*100+'%');s.style.setProperty('--gy',y*100+'%')});
+$('#grid').addEventListener('pointerout',e=>{const s=e.target.closest('.stamp');if(s&&!s.contains(e.relatedTarget)){s.style.setProperty('--rx','0deg');s.style.setProperty('--ry','0deg')}});
+const move=dir=>{const t=$('#track'),w=t.querySelector('.slide')?.offsetWidth||400;t.scrollBy({left:dir*(w+24),behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>move(-1));$('#next').addEventListener('click',()=>move(1));
+$('#track').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});
+function setLang(l){lang=l;try{localStorage.setItem('pc-lang',l)}catch(e){}vt(render)}
+$('#l-en').addEventListener('click',()=>setLang('en'));$('#l-pt').addEventListener('click',()=>setLang('pt'));
+
+const layers=[...document.querySelectorAll('.layer')];let mx=0,my=0,sy=0,tick=false;
+const paint=()=>{tick=false;layers.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${mx*d*-40}px,${my*d*-24+sy*d*.5}px,0)`})};
+const req=()=>{if(!tick&&motion){tick=true;requestAnimationFrame(paint)}};
+const hero=$('#top');
+hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()});
+addEventListener('scroll',()=>{sy=Math.min(scrollY,1000);$('#nav').classList.toggle('solid',scrollY>40);req()},{passive:true});
+
+const cv=$('#stars'),cx=cv.getContext('2d');let W=0,H=0,dots=[],run=true;
+const size=()=>{const r=hero.getBoundingClientRect(),p=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*p;cv.height=H*p;cx.setTransform(p,0,0,p,0,0);
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;dots=Array.from({length:70},(_,i)=>({x:rnd()*W,y:rnd()*H*.7,r:.6+rnd()*1.8,t:rnd()*6.28,v:.2+rnd()*.5,f:i%3===0}))};
+const heroRO=new ResizeObserver(size);heroRO.observe(hero);
+const heroIO=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&motion)requestAnimationFrame(frame)});heroIO.observe(hero);
+function frame(){if(!run)return;cx.clearRect(0,0,W,H);for(const d of dots){d.t+=.02;if(d.f){d.y-=d.v*.3;d.x+=Math.sin(d.t)*.4;if(d.y<0)d.y=H*.7}const a=.35+Math.sin(d.t)*.35;cx.beginPath();cx.fillStyle=d.f?`rgba(255,214,140,${a})`:`rgba(255,245,230,${a*.8})`;cx.arc(d.x,d.y,d.f?d.r+1:d.r,0,6.29);cx.fill()}if(motion)requestAnimationFrame(frame)}
+render();size();frame();
 }
-
-// ===== Dados =====
-async function lerRepo(repo){
-  const todos = [];
-  for (let pag = 1; pag <= 10; pag++){
-    const r = await fetch(`https://api.github.com/repos/${DONO}/${repo}/commits?per_page=100&page=${pag}`, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!r.ok) throw new Error(`GitHub respondeu ${r.status}`);
-    const lote = await r.json();
-    for (const c of lote) todos.push({ repo, sha: c.sha, data: c.commit.author.date, msg: c.commit.message.split('\n')[0] });
-    if (lote.length < 100) break;
-  }
-  return todos;
-}
-
-async function carregar(){
-  const chave = 'historico-alteracoes-v1';
-  try {
-    const c = JSON.parse(localStorage.getItem(chave) || 'null');
-    if (c && Date.now() - c.quando < CACHE_MIN * 60000) return { commits: c.commits, fonte: 'ao vivo', quando: c.quando };
-  } catch (e) {}
-  try {
-    const listas = await Promise.all(FERRAMENTAS.map(f => lerRepo(f.repo)));
-    const commits = listas.flat();
-    try { localStorage.setItem(chave, JSON.stringify({ quando: Date.now(), commits })); } catch (e) {}
-    return { commits, fonte: 'ao vivo', quando: Date.now() };
-  } catch (e) {
-    // Sem internet ou limite de leituras do GitHub: usa a cópia guardada junto com a página
-    const r = await fetch('dados.json');
-    const d = await r.json();
-    return { commits: d.commits, fonte: 'cópia', quando: new Date(d.geradoEm).getTime(), erro: e.message };
-  }
-}
-
-// ===== Tela =====
-let TODOS = [], ativos = new Set(FERRAMENTAS.map(f => f.repo)), limite = POR_PAGINA;
-
-function numeros(){
-  const dias = new Set(TODOS.map(c => dia(c.data)));
-  $('#s-total').textContent = TODOS.length.toLocaleString('pt-BR');
-  $('#s-tools').textContent = new Set(TODOS.map(c => c.repo)).size;
-  $('#s-dias').textContent = dias.size;
-  $('#s-ultima').textContent = TODOS.length ? relativo(TODOS[0].data) : '–';
-}
-
-function mapaDeCalor(){
-  const cont = {};
-  TODOS.forEach(c => { const k = dia(c.data); cont[k] = (cont[k] || 0) + 1; });
-  const hoje = new Date(); hoje.setHours(0,0,0,0);
-  const primeiro = TODOS.length ? new Date(TODOS[TODOS.length - 1].data) : hoje;
-  primeiro.setHours(0,0,0,0);
-  const larg = $('.heat-wrap').clientWidth;
-  const cabem = Math.floor((larg + 4) / 26);                 // ~22 px por quadrado
-  const semanas = Math.max(cabem, Math.min(53, Math.ceil((hoje - primeiro) / 864e5 / 7) + 2));
-  const ini = new Date(hoje); ini.setDate(ini.getDate() - ini.getDay() - (semanas - 1) * 7);
-  const max = Math.max(1, ...Object.values(cont));
-  const heat = $('#heat'), months = $('#months');
-  heat.innerHTML = ''; months.innerHTML = '';
-  const cel = Math.max(12, Math.min(30, Math.floor((larg - (semanas - 1) * 4) / semanas)));
-  heat.style.setProperty('--cell', cel + 'px'); months.style.setProperty('--cell', cel + 'px');
-  let mesAnt = -1, ultRot = -9;
-  for (let s = 0; s < semanas; s++){
-    const d0 = new Date(ini); d0.setDate(d0.getDate() + s * 7);
-    const m = document.createElement('span');
-    if (d0.getMonth() !== mesAnt){ if (s - ultRot >= 3 || cel >= 24){ m.textContent = MESES[d0.getMonth()].slice(0,3); ultRot = s; } mesAnt = d0.getMonth(); }
-    months.appendChild(m);
-    for (let w = 0; w < 7; w++){
-      const d = new Date(d0); d.setDate(d.getDate() + w);
-      const i = document.createElement('i');
-      if (d > hoje){ i.className = 'out'; heat.appendChild(i); continue; }
-      const n = cont[dia(d)] || 0;
-      const nivel = n === 0 ? 0 : Math.min(4, Math.ceil(n / max * 4));
-      if (nivel) i.classList.add('l' + nivel);
-      if (+d === +hoje) i.classList.add('today');
-      i.title = `${n} ${n === 1 ? 'alteração' : 'alterações'} em ${d.toLocaleDateString('pt-BR')}`;
-      heat.appendChild(i);
-    }
-  }
-  $('.heat-wrap').scrollLeft = 1e6;
-}
-
-function ferramentas(){
-  const max = Math.max(1, ...FERRAMENTAS.map(f => TODOS.filter(c => c.repo === f.repo).length));
-  $('#tools').innerHTML = FERRAMENTAS.map(f => {
-    const meus = TODOS.filter(c => c.repo === f.repo);
-    const ult = meus[0] ? relativo(meus[0].data) : 'sem alterações';
-    return `<article class="tool" style="--c:${f.cor}">
-      <h3>${esc(f.nome)}</h3><p>${esc(f.desc)}</p>
-      <div class="meta"><span><b>${meus.length}</b> alterações</span><span>${esc(ult)}</span></div>
-      <div class="bar"><span style="width:${meus.length / max * 100}%"></span></div>
-      <div class="links">
-        <a class="btn primary" href="https://${DONO.toLowerCase()}.github.io/${f.repo}/" target="_blank" rel="noopener">Abrir</a>
-        <a class="btn" href="https://github.com/${DONO}/${f.repo}" target="_blank" rel="noopener">Código</a>
-        <a class="btn" href="#linha" data-so="${f.repo}">Só esta</a>
-      </div></article>`;
-  }).join('');
-  $('#tools').querySelectorAll('[data-so]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); ativos = new Set([a.dataset.so]); limite = POR_PAGINA; chips(); linha();
-    $('.filters').scrollIntoView({ behavior: 'smooth' });
-  }));
-}
-
-function chips(){
-  $('#chips').innerHTML = FERRAMENTAS.map(f =>
-    `<button class="chip" style="--c:${f.cor}" aria-pressed="${ativos.has(f.repo)}" data-repo="${f.repo}"><span class="dot"></span>${esc(f.nome)}</button>`).join('');
-  $('#chips').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-    const r = b.dataset.repo;
-    if (ativos.size === FERRAMENTAS.length) ativos = new Set([r]);   // 1º clique: só esta
-    else if (ativos.has(r)) { ativos.delete(r); if (!ativos.size) ativos = new Set(FERRAMENTAS.map(f => f.repo)); }
-    else ativos.add(r);
-    limite = POR_PAGINA; chips(); linha();
-  }));
-}
-
-function linha(){
-  const termo = $('#busca').value.trim().toLowerCase();
-  const dias = +$('#periodo').value;
-  const desde = dias ? Date.now() - dias * 864e5 : 0;
-  const lista = TODOS.filter(c => ativos.has(c.repo) && +c.data >= desde && (!termo || c.msg.toLowerCase().includes(termo) || porRepo[c.repo].nome.toLowerCase().includes(termo)));
-  const grupos = [];
-  for (const c of lista){
-    const k = dia(c.data);
-    if (!grupos.length || grupos[grupos.length - 1].k !== k) grupos.push({ k, d: c.data, itens: [] });
-    grupos[grupos.length - 1].itens.push(c);
-  }
-  const marca = s => { const e = esc(s); if (!termo) return e; const t = esc(termo).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
-  let html = '', mesAnt = '';
-  for (const g of grupos.slice(0, limite)){
-    const mes = `${MESES[g.d.getMonth()]} de ${g.d.getFullYear()}`;
-    if (mes !== mesAnt){ html += `<div class="month-title">${mes}</div>`; mesAnt = mes; }
-    html += `<div class="day"><div class="day-label"><b>${g.d.getDate()}</b>${SEMANA[g.d.getDay()]} · ${g.itens.length} ${g.itens.length === 1 ? 'alteração' : 'alterações'}</div><ul class="items">` +
-      g.itens.map(c => { const f = porRepo[c.repo]; return `<li class="item" style="--c:${f.cor}">
-        <div class="msg">${marca(c.msg)}</div>
-        <div class="sub"><span class="tag">${esc(f.nome)}</span><span>${c.data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
-        <a class="sha" href="https://github.com/${DONO}/${c.repo}/commit/${c.sha}" target="_blank" rel="noopener" title="Ver o que mudou">${c.sha.slice(0,7)}</a></div></li>`; }).join('') +
-      `</ul></div>`;
-  }
-  $('#timeline').innerHTML = html || '<p class="empty">Nenhuma alteração encontrada com esses filtros.</p>';
-  $('#mais').hidden = grupos.length <= limite;
-}
-
-$('#busca').addEventListener('input', () => { limite = POR_PAGINA; linha(); });
-$('#periodo').addEventListener('change', () => { limite = POR_PAGINA; linha(); });
-$('#mais').addEventListener('click', () => { limite += POR_PAGINA; linha(); });
-$('.filters').id = 'linha';
-
-carregar().then(r => {
-  TODOS = r.commits.filter(c => porRepo[c.repo] && !/^Merge (pull request|branch)/.test(c.msg))
-    .map(c => ({ ...c, data: new Date(c.data) })).sort((a, b) => b.data - a.data);
-  const quando = new Date(r.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  $('#fonte').textContent = r.fonte === 'ao vivo' ? 'Atualizado agora com o GitHub' : `Cópia de ${quando}`;
-  $('#rodape').textContent = r.fonte === 'ao vivo'
-    ? `Dados lidos do GitHub em ${quando}. ${TODOS.length} alterações em ${FERRAMENTAS.length} ferramentas.`
-    : `O GitHub não respondeu agora (${r.erro}). Mostrando a cópia guardada em ${quando}.`;
-  numeros(); mapaDeCalor(); ferramentas(); chips(); linha();
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(mapaDeCalor, 150); });
-}).catch(e => {
-  $('#fonte').textContent = 'Não foi possível carregar';
-  $('#timeline').innerHTML = `<p class="empty">Não consegui ler o histórico agora (${esc(e.message)}). Tente recarregar a página.</p>`;
-});
 </script>
+<style>
+.cr{animation:crane 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes crane{50%{transform:translate(-6px,-8px) rotate(-6deg)}}
+.pg{animation:bob 5s ease-in-out infinite}
+.rb rect{transform-box:fill-box;transform-origin:left;animation:grow 3.5s ease-in-out infinite alternate}
+.rb rect:nth-child(2){animation-delay:.5s}.rb rect:nth-child(3){animation-delay:1s}
+@keyframes grow{from{transform:scaleX(.55)}}
+.fl{transform-box:fill-box;transform-origin:left;animation:wave 1.4s ease-in-out infinite alternate}
+@keyframes wave{to{transform:skewY(10deg) scaleX(.85)}}
+.cell{animation:fill 4.8s infinite}
+@keyframes fill{0%,40%{fill:#fff8f0}50%,90%{fill:#ffc56b}}
+.ck{stroke-dasharray:70;stroke-dashoffset:70;animation:draw 2.4s ease-out infinite}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+</style>
 </body>
 </html>
