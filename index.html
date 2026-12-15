@@ -48,7 +48,7 @@ h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px;text-wrap:balance}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand disp" href="#top"><i aria-hidden="true">PC</i>Pedro Chiesi</a>
-    <nav aria-label="Seções"><a href="#apps" data-t="navApps">Apps</a><a href="#telas" data-t="navFeat">Telas</a><a href="#como" data-t="navHow">Como são feitos</a><a href="#sobre" data-t="navAbout">Sobre</a><a href="historico/" data-t="navLog">Histórico</a></nav>
+    <nav aria-label="Seções"><a href="#apps" data-t="navApps">Apps</a><a href="#telas" data-t="navFeat">Telas</a><a href="#economia" data-t="navSave">Economia</a><a href="#como" data-t="navHow">Como são feitos</a><a href="#sobre" data-t="navAbout">Sobre</a><a href="historico/" data-t="navLog">Histórico</a></nav>
     <div class="lang" role="group" aria-label="Idioma"><button id="l-pt" aria-pressed="true">PT</button><button id="l-en" aria-pressed="false">EN</button></div>
   </div>
 </header>
@@ -115,6 +115,9 @@ h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px;text-wrap:balance}
 .sbody{position:relative;padding:14px 4px 0;display:flex;flex-direction:column;gap:6px;flex:1}
 .sname{font:800 18px/1.15 Unbounded,sans-serif;letter-spacing:-.01em;padding-right:52px}
 .sdesc{font-size:15px;line-height:1.4;color:#45524b}
+.ssave{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--seal);line-height:1.25}
+.ssave svg{width:15px;height:15px;flex:none}
+.ssave.tbd{color:#7a877f;font-weight:600}
 .sfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;font-size:14px;font-weight:700}
 .live{display:inline-flex;align-items:center;gap:6px;color:var(--seal)}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 0 var(--seal);animation:ping 2.4s infinite}
@@ -170,6 +173,28 @@ h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px;text-wrap:balance}
 .ribbon:hover .rtrack{animation-play-state:paused}
 </style>
 <div class="ribbon" aria-label="Tecnologias usadas"><div class="rtrack" id="rtrack"></div></div>
+
+<style>
+.save{background:linear-gradient(180deg,var(--bg),#14201a 60%,var(--bg))}
+.save .shead p{margin:0;color:var(--mute);max-width:60ch}
+.bars{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:14px;align-items:center}
+.bars .bn{font-weight:700;font-size:15px;text-align:right;line-height:1.25}
+.bars .bt{position:relative;height:34px;border-radius:8px;background:var(--surf);border:1px solid var(--line);overflow:hidden}
+.bars .bf{position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,var(--green),var(--seal));border-radius:7px 0 0 7px;transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.bars:not(.in) .bf{transform:scaleX(0)}
+.bars .bl{position:relative;display:flex;align-items:center;height:100%;padding-left:12px;font-size:14px;color:var(--ink);white-space:nowrap;gap:8px}
+.bars .bl em{font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--lamp,#e3cd8f);color:#1b1a12}
+.bars .tbd .bn{color:var(--mute)}
+.bars .tbd .bl{color:var(--mute)}
+@media(max-width:640px){.bars li{grid-template-columns:1fr;gap:4px}.bars .bn{text-align:left}}
+</style>
+<section class="band save" id="economia">
+  <div class="wrap">
+    <div class="shead"><h2 class="disp" data-t="saveH">Horas economizadas</h2><p data-t="saveP"></p></div>
+    <ol class="bars" id="bars"></ol>
+  </div>
+</section>
 
 <style>
 .hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:28px}
@@ -237,6 +262,7 @@ dialog::backdrop{background:rgba(6,9,8,.78);backdrop-filter:blur(8px)}
 .pinfo p{margin:0;color:#45524b}
 .pinfo ul{margin:0;padding-left:1.1em}
 .pinfo li{margin-bottom:6px}
+.pinfo .psave{font-weight:700;color:var(--seal)}
 .pinfo h4{margin:6px 0 0;font-size:15px;color:#5f6d65}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:14px;background:#d9e2dc;padding:4px 12px;border-radius:999px}
@@ -288,71 +314,71 @@ const APPS=[
 {id:'importador',repo:'Importador-Excel-Access',name:'Importador Excel → Access',cat:'qa',pl:'win',date:'2026-12-11',live:'https://pchiesi.github.io/Importador-Excel-Access/',shot:'',stack:['PowerShell','VBA','Access'],priv:1,
  en:{d:'Imports every tab of an Excel file into an Access database in one go.',f:['Each tab goes to the table with the same name','First row as column titles, no primary key created','Appends to existing tables or replaces their rows','Keeps the .mdb or .accdb format and reports rows per tab']},
  pt:{d:'Importa todas as abas de um Excel para um banco Access de uma vez.',f:['Cada aba vai para a tabela de mesmo nome','1ª linha como títulos, sem criar chave primária','Anexa nas tabelas que existem ou substitui as linhas','Mantém o .mdb ou .accdb e mostra o resumo por aba']}},
-{id:'assist',repo:'Assistente-de-Especificacao',name:'Assistente de Especificação',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Assistente-de-Especificacao/',shot:'',stack:['HTML','JavaScript'],priv:1,
+{id:'assist',save:{h:4,m:0,pt:'~4 h por especificação',en:'~4 h per spec'},repo:'Assistente-de-Especificacao',name:'Assistente de Especificação',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Assistente-de-Especificacao/',shot:'',stack:['HTML','JavaScript'],priv:1,
  en:{d:'Walks you through writing a functional spec, one question at a time.',f:['Each step explains why it matters and how to write it','Flags vague words as you type','Exports the finished document as HTML or PDF']},
  pt:{d:'Guia a escrita de uma especificação funcional, uma pergunta por vez.',f:['Cada etapa explica por que importa e mostra como escrever','Avisa enquanto você digita quando o texto fica vago','Exporta o documento pronto em HTML ou PDF']}},
-{id:'orq',repo:'Orquestrador-de-Especificacoes',name:'Orquestrador de Especificações',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Orquestrador-de-Especificacoes/',shot:'',stack:['HTML','JavaScript','Word'],priv:1,
+{id:'orq',save:{h:3,m:0,pt:'~3 h por especificação',en:'~3 h per spec'},repo:'Orquestrador-de-Especificacoes',name:'Orquestrador de Especificações',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Orquestrador-de-Especificacoes/',shot:'',stack:['HTML','JavaScript','Word'],priv:1,
  en:{d:'Builds specs from ready-made rule blocks.',f:['Parameterised blocks you fill in once','Automatic section numbering (N. and N.M.)','Exports to Word or copies formatted text','Block library you can share with the team']},
  pt:{d:'Monta especificações com blocos de regra prontos.',f:['Blocos com parâmetros que você preenche uma vez','Numeração automática das seções (N. e N.M.)','Exporta para o Word ou copia formatado','Biblioteca de blocos compartilhável com a equipe']}},
-{id:'proto',repo:'Prototipador-de-Telas',name:'Prototipador de Telas',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Prototipador-de-Telas/',shot:'',stack:['HTML','JavaScript','OCR'],priv:1,
+{id:'proto',save:{h:2,m:0,pt:'~2 h por protótipo',en:'~2 h per prototype'},repo:'Prototipador-de-Telas',name:'Prototipador de Telas',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Prototipador-de-Telas/',shot:'',stack:['HTML','JavaScript','OCR'],priv:1,
  en:{d:'Builds system screen prototypes in the browser.',f:['Fields with CPF, CNPJ and date masks','Reads a screenshot with OCR to get started','Runs entirely in the browser']},
  pt:{d:'Monta protótipos de telas de sistema no navegador.',f:['Campos com máscaras de CPF, CNPJ e datas','Lê uma imagem de tela por OCR para começar','Tudo roda no navegador']}},
-{id:'levant',repo:'Levantamento-de-Produto',name:'Levantamento de Produto',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Levantamento-de-Produto/',shot:'',stack:['HTML','JavaScript','JSON'],priv:1,
+{id:'levant',save:{h:2,m:0,pt:'~2 h por levantamento',en:'~2 h per survey'},repo:'Levantamento-de-Produto',name:'Levantamento de Produto',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Levantamento-de-Produto/',shot:'',stack:['HTML','JavaScript','JSON'],priv:1,
  en:{d:'A form to gather a product’s setup data.',f:['Section by section, only what is new or changed','Draft saved automatically','Checks, prints and exports JSON']},
  pt:{d:'Formulário para levantar o cadastro de um produto.',f:['Seção por seção, só com o que é novo ou mudou','Rascunho salvo sozinho','Verifica, imprime e exporta em JSON']}},
-{id:'cg',repo:'Gerador-de-Condicoes-Gerais',name:'Gerador de Condições Gerais',cat:'docs',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gerador-de-Condicoes-Gerais/',shot:'',stack:['JavaScript','DOCX','JSZip'],priv:1,
+{id:'cg',save:{h:8,m:0,pt:'~1 dia por CG',en:'~1 day per set of terms'},repo:'Gerador-de-Condicoes-Gerais',name:'Gerador de Condições Gerais',cat:'docs',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gerador-de-Condicoes-Gerais/',shot:'',stack:['JavaScript','DOCX','JSZip'],priv:1,
  en:{d:'Assembles insurance general terms from a clause library.',f:['A rules matrix picks the clauses for each product','Numbered preview and .docx output','Review cycle, filing and version history']},
  pt:{d:'Monta Condições Gerais de seguro a partir de uma biblioteca de cláusulas.',f:['Matriz de regras decide que cláusula entra em cada produto','Prévia numerada e geração em .docx','Ciclo de revisão, protocolo e histórico de versões']}},
-{id:'copiador',repo:'Copiador-Aceite-Producao',name:'Copiador Aceite → Produção',cat:'qa',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Copiador-Aceite-Producao/',shot:'',stack:['JavaScript','Bookmarklet'],priv:1,
+{id:'copiador',save:{h:32,m:1,pt:'4 dias por produto (5 → 1)',en:'4 days per product (5 → 1)'},repo:'Copiador-Aceite-Producao',name:'Copiador Aceite → Produção',cat:'qa',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Copiador-Aceite-Producao/',shot:'',stack:['JavaScript','Bookmarklet'],priv:1,
  en:{d:'Carries a product’s setup from the acceptance environment to production.',f:['A browser bookmark captures the screens in acceptance','Applies the same settings in production','Nothing to install']},
  pt:{d:'Leva a configuração de um produto do ambiente de aceite para produção.',f:['Um favorito no navegador captura as telas no aceite','Aplica as mesmas configurações em produção','Sem instalar nada']}},
-{id:'clonador',repo:'Clonador-de-Produto',name:'Clonador de Produto',cat:'qa',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Clonador-de-Produto/',shot:'',stack:['JavaScript','XLSX'],priv:1,
+{id:'clonador',save:{h:8,m:0,pt:'~1 dia por produto',en:'~1 day per product'},repo:'Clonador-de-Produto',name:'Clonador de Produto',cat:'qa',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Clonador-de-Produto/',shot:'',stack:['JavaScript','XLSX'],priv:1,
  en:{d:'Clones a product’s setup in bulk from the tables’ Excel file.',f:['Finds each table’s header and name on its own','Swap product and coverage codes once','Downloads the new Excel; nothing leaves your computer']},
  pt:{d:'Copia o cadastro de um produto em lote a partir do Excel das tabelas.',f:['Acha sozinho o cabeçalho e o nome de cada tabela','Você troca produto e coberturas uma vez só','Baixa o Excel pronto; o arquivo não sai do computador']}},
-{id:'ci',repo:'Gerador-de-CI-de-Transferencia',name:'Gerador de CI de Transferência',cat:'qa',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gerador-de-CI-de-Transferencia/',shot:'',stack:['JavaScript','XLSX','DOCX'],priv:1,
+{id:'ci',save:{h:1,m:0,pt:'~1 h por CI',en:'~1 h per memo'},repo:'Gerador-de-CI-de-Transferencia',name:'Gerador de CI de Transferência',cat:'qa',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gerador-de-CI-de-Transferencia/',shot:'',stack:['JavaScript','XLSX','DOCX'],priv:1,
  en:{d:'Turns a spreadsheet’s tabs into a Word summary for the DBA.',f:['Each tab becomes a database table','Groups and counts records by key fields','Generates a ready-to-send .docx']},
  pt:{d:'Transforma as abas de uma planilha num resumo Word para o DBA.',f:['Cada aba vira uma tabela do banco','Agrupa e conta os registros pelos campos-chave','Gera o .docx pronto para enviar']}},
-{id:'promptreg',repo:'Gerador-de-Prompt-Regulatorio',name:'Gerador de Prompt Regulatório',cat:'docs',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gerador-de-Prompt-Regulatorio/',shot:'',stack:['HTML','JavaScript','Prompts'],priv:1,
+{id:'promptreg',save:{h:13,m:0,pt:'~13 h por CG (16 h → 3 h)',en:'~13 h per terms review (16 h → 3 h)'},repo:'Gerador-de-Prompt-Regulatorio',name:'Gerador de Prompt Regulatório',cat:'docs',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gerador-de-Prompt-Regulatorio/',shot:'',stack:['HTML','JavaScript','Prompts'],priv:1,
  en:{d:'Builds the prompt for reviewing insurance terms with AI.',f:['Fill in the document details','Analysis steps come ready and can be adjusted','Copy the prompt into any AI tool']},
  pt:{d:'Monta o prompt para analisar condições gerais de seguro com IA.',f:['Você preenche os dados do documento','As etapas da análise já vêm prontas e podem ser ajustadas','Copia o prompt para usar em qualquer IA']}},
-{id:'roadmap',repo:'Roadmap-projetos',name:'Roadmap de projetos',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Roadmap-projetos/',shot:'roadmap',stack:['HTML','JavaScript','Offline'],priv:0,
+{id:'roadmap',save:{h:5,m:0,pt:'~5 h por cronograma',en:'~5 h per schedule'},repo:'Roadmap-projetos',name:'Roadmap de projetos',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Roadmap-projetos/',shot:'roadmap',stack:['HTML','JavaScript','Offline'],priv:0,
  en:{d:'Project timelines and roadmaps in one HTML file.',f:['Gantt view with groups, dependencies, milestones and % done; drag a bar to move dates','Single-line view that stacks several projects on one month scale','Backward planning from a milestone date in working days','Portfolio overview: on time, at risk, late or done']},
  pt:{d:'Cronogramas e roadmaps de projetos num único arquivo HTML.',f:['Gantt com grupos, dependências, marcos e % concluído; arraste a barra para mudar datas','Linha única com vários projetos na mesma régua de meses','Planejamento D− de trás para frente a partir de um marco, em dias úteis','Visão geral: no prazo, em atenção, atrasado ou concluído']}},
-{id:'gap',repo:'Gap-Analysis',name:'Gap Analysis',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gap-Analysis/',shot:'gap',stack:['HTML','CSS','JavaScript'],priv:0,
+{id:'gap',save:{h:8,m:0,pt:'~1 dia por análise',en:'~1 day per analysis'},repo:'Gap-Analysis',name:'Gap Analysis',cat:'plan',pl:'web',date:'2026-12-10',live:'https://pchiesi.github.io/Gap-Analysis/',shot:'gap',stack:['HTML','CSS','JavaScript'],priv:0,
  en:{d:'Requirements manager and gap analysis between projects.',f:['Allocate library requirements to projects and journeys','List, tree and block × journey map views with coverage %','Batch edit matrix with preview and undo','Generates the functional spec for IT as PDF or Word']},
  pt:{d:'Gerenciador de requisitos e gap analysis entre projetos.',f:['Aloca requisitos da biblioteca em projetos e jornadas','Visões em lista, árvore e mapa bloco × jornada com cobertura (%)','Edição em lote em matriz, com prévia e desfazer','Gera a especificação funcional para a TI em PDF ou Word']}},
 {id:'editor',repo:'Editor-de-PDF',name:'Editor de PDF',cat:'docs',pl:'web',date:'2026-12-08',live:'https://pchiesi.github.io/Editor-de-PDF/',shot:'',stack:['Python','PyMuPDF','Pyodide','OCR'],priv:1,
  en:{d:'Edit the text of a PDF right on the page.',f:['Change words, rewrite paragraphs keeping font, spacing and alignment','Find and replace across every page','Fixes scanned PDFs with OCR, matching paper and ink colour','Old text is truly removed, not covered by a white box']},
  pt:{d:'Edita o texto de um PDF direto na página.',f:['Troca palavras e reescreve parágrafos mantendo fonte, espaçamento e alinhamento','Localizar e substituir em todas as páginas','Corrige PDFs escaneados com OCR, com a cor do papel e da tinta','O texto antigo é apagado de verdade, não só coberto']}},
-{id:'excel',repo:'Excel-Ajuster',name:'Excel Ajuster',cat:'qa',pl:'file',date:'2026-11-26',live:'',shot:'',stack:['JavaScript','Python','XLSX'],priv:1,
+{id:'excel',save:{h:1,m:0,pt:'~1 h por planilha',en:'~1 h per spreadsheet'},repo:'Excel-Ajuster',name:'Excel Ajuster',cat:'qa',pl:'file',date:'2026-11-26',live:'',shot:'',stack:['JavaScript','Python','XLSX'],priv:1,
  en:{d:'Unmerges test-scenario spreadsheets without losing data.',f:['Removes every merged cell and repeats the value in each one','Works on the .xlsx XML, so styles, comments and macros stay','Never touches the original: saves a new _ajustado file','Safety rules for sheets with formulas or validation']},
  pt:{d:'Desmescla planilhas de cenários de teste sem perder dados.',f:['Remove todas as células mescladas e repete o dado em cada uma','Trabalha no XML do .xlsx: estilos, comentários e macros ficam','O original nunca é alterado: gera um novo arquivo _ajustado','Regras de segurança para abas com fórmulas ou validação']}},
-{id:'pdfimg',repo:'PDF-to-Image',name:'PDF-to-Image',cat:'docs',pl:'file',date:'2026-11-19',live:'',shot:'',stack:['JavaScript','pdf.js'],priv:1,
+{id:'pdfimg',save:{h:0.167,m:0,pt:'~10 min por envio',en:'~10 min per email'},repo:'PDF-to-Image',name:'PDF-to-Image',cat:'docs',pl:'file',date:'2026-11-19',live:'',shot:'',stack:['JavaScript','pdf.js'],priv:1,
  en:{d:'Turns a PDF into one tall image to paste in an email.',f:['Drop a PDF, pages stack one under the other','Copy image and paste into Outlook or Gmail','Or download it as PNG']},
  pt:{d:'Transforma um PDF numa imagem só, para colar no e-mail.',f:['Solte o PDF e as páginas ficam uma embaixo da outra','Copiar imagem e colar no Outlook ou Gmail','Ou baixar em PNG']}},
-{id:'status',repo:'Status-Report',name:'Status Report',cat:'plan',pl:'web',date:'2026-11-17',live:'https://pchiesi.github.io/Status-Report/',shot:'',stack:['JavaScript','XLSX','Gráficos'],priv:0,
+{id:'status',save:{h:1,m:0,pt:'~1 h por report',en:'~1 h per report'},repo:'Status-Report',name:'Status Report',cat:'plan',pl:'web',date:'2026-11-17',live:'https://pchiesi.github.io/Status-Report/',shot:'',stack:['JavaScript','XLSX','Gráficos'],priv:0,
  en:{d:'Status reports for user acceptance testing.',f:['Import your own test book and map its columns','Bug register with severity, owner and linked scenario','Daily notes: highlights, risks and blockers','Exports to Teams text, email HTML or PDF']},
  pt:{d:'Status report simples para homologações.',f:['Importa o próprio caderno de testes e mapeia as colunas','Cadastro de bugs com severidade, responsável e cenário','Status do dia: destaques, riscos e impedimentos','Exporta texto para Teams, e-mail HTML ou PDF']}},
-{id:'validador',repo:'Validador-de-impressos',name:'Validador de impressos',cat:'docs',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Validador-de-impressos/',shot:'',stack:['JavaScript','Tailwind','OCR'],priv:1,
+{id:'validador',save:{h:0.167,m:0,pt:'~10 min por documento',en:'~10 min per document'},repo:'Validador-de-impressos',name:'Validador de impressos',cat:'docs',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Validador-de-impressos/',shot:'',stack:['JavaScript','Tailwind','OCR'],priv:1,
  en:{d:'Checks printed insurance documents against Brazil’s tax reform.',f:['Scans a whole folder of PDFs, subfolders included','Rules: IOF at zero, no PIS/COFINS, CBS sentence present','Screenshot evidence of every match','OCR for scanned files, word-by-word similarity']},
  pt:{d:'Confere documentos impressos frente à Reforma Tributária.',f:['Varre uma pasta inteira de PDFs, com subpastas','Regras: IOF zerado, sem PIS/COFINS, frase da CBS presente','Print de evidência de cada ocorrência','OCR para escaneados e similaridade palavra a palavra']}},
-{id:'pdfword',repo:'Pdf-word',name:'Conversor PDF ⇄ Word',cat:'docs',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Pdf-word/',shot:'',stack:['JavaScript','pdf.js','DOCX'],priv:1,
+{id:'pdfword',save:{h:0.5,m:0,pt:'~30 min por documento',en:'~30 min per document'},repo:'Pdf-word',name:'Conversor PDF ⇄ Word',cat:'docs',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Pdf-word/',shot:'',stack:['JavaScript','pdf.js','DOCX'],priv:1,
  en:{d:'Converts PDF to editable Word and Word to PDF.',f:['Real Word paragraphs, not text boxes, with fonts and spacing','Detects headers, footers, table of contents and headings','Native Word tables with merged cells and borders','Images and charts placed in the text flow']},
  pt:{d:'Converte PDF em Word editável e Word em PDF.',f:['Parágrafos normais do Word, sem caixas de texto','Reconhece cabeçalho, rodapé, sumário e títulos','Tabelas nativas com células mescladas e bordas','Imagens e gráficos na posição certa do texto']}},
-{id:'slides',repo:'Gerador-Apresenta-es',name:'Gerador de Apresentações',cat:'plan',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Gerador-Apresenta-es/',shot:'',stack:['HTML','JavaScript','Prompts'],priv:0,
+{id:'slides',save:{h:6,m:0,pt:'~6 h por apresentação (8 h → 2 h)',en:'~6 h per deck (8 h → 2 h)'},repo:'Gerador-Apresenta-es',name:'Gerador de Apresentações',cat:'plan',pl:'web',date:'2026-11-12',live:'https://pchiesi.github.io/Gerador-Apresenta-es/',shot:'',stack:['HTML','JavaScript','Prompts'],priv:0,
  en:{d:'Builds complete prompts for AI-made executive decks.',f:['Eight slide types, each telling the AI how to draw it','Editable charts from typed, pasted or imported data','Voice dictation and image resolution checks','Works with any AI that generates .pptx files']},
  pt:{d:'Monta prompts completos para apresentações executivas com IA.',f:['Oito tipos de slide, cada um diz à IA como desenhar','Gráficos editáveis com dados digitados, colados ou importados','Ditado por voz e aviso de imagem em baixa resolução','Funciona em qualquer IA que gere .pptx']}},
-{id:'automassa',repo:'AutoMassa',name:'AutoMassa Studio',cat:'qa',pl:'win',date:'2026-11-08',live:'',shot:'automassa',stack:['Python','UI Automation','Excel'],priv:0,
+{id:'automassa',save:{h:4,m:0,pt:'~4 h por lote de massa',en:'~4 h per data batch'},repo:'AutoMassa',name:'AutoMassa Studio',cat:'qa',pl:'win',date:'2026-11-08',live:'',shot:'automassa',stack:['Python','UI Automation','Excel'],priv:0,
  en:{d:'Automates test-data creation in web and desktop systems.',f:['Map fields with one click on web pages or Windows apps','Dropdown values flow into an Excel data sheet','Generates valid CPF, CNPJ, names, dates and plates','Runs the flow with screenshots and a results dashboard']},
  pt:{d:'Automatiza a criação de massas de dados em sistemas web e executáveis.',f:['Mapeia campos com um clique na web ou em programas Windows','Valores das listas vão para a planilha de massa','Gera CPF, CNPJ, nomes, datas e placas válidos','Executa o fluxo com prints e dashboard do resultado']}}
 ];
 const FEAT=['roadmap','gap','automassa'];
 const TX={
-pt:{navApps:'Apps',navFeat:'Telas',navHow:'Como são feitos',navAbout:'Sobre',navLog:'Histórico',h1:'Vinte e um apps que criei para o trabalho render mais',lede:'Ferramentas para PDFs, planejamento de projetos, testes e relatórios. A maioria abre direto no navegador, sem instalar nada e sem login. Todas têm código aberto no GitHub.',appsH:'Os apps',appsP:'Cada selo é um app, com um desenho da sua tela. Clique para abrir o cartão completo.',featH:'Telas de verdade',featP:'Capturas tiradas dos próprios repositórios.',howH:'Como são feitos',aboutH:'Sobre mim',about1:'Sou analista de processos e projetos, com 15 anos de experiência no mercado de seguros. Escrevo especificações, mapeio processos e conduzo projetos.',about2:'Quando uma tarefa toma horas demais, eu crio uma ferramenta para ela. Esses apps nasceram para resolver o trabalho do meu time e viraram produtos que outras pessoas podem usar.',ctaH:'Veja o código',ctaP:'Todos os apps desta página são públicos. Abra uma issue, faça um fork ou só experimente.',ctaB:'Abrir meu GitHub',footLog:'Histórico de alterações',
- all:'Todos',live:'No ar',open:'Abrir app',code:'Ver código',feat:'O que faz',stk:'Feito com',runs:'Roda em',upd:'Atualizado em',figA:'apps públicos',figB:'abrem na web com um clique',figC:'tratam arquivos sem enviá-los',none:'Nenhum app nesta categoria.',close:'Fechar',mon:['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],
+pt:{navApps:'Apps',navFeat:'Telas',navSave:'Economia',navHow:'Como são feitos',navAbout:'Sobre',navLog:'Histórico',h1:'Vinte e um apps que criei para o trabalho render mais',lede:'Ferramentas para PDFs, planejamento de projetos, testes e relatórios. A maioria abre direto no navegador, sem instalar nada e sem login. Todas têm código aberto no GitHub.',appsH:'Os apps',appsP:'Cada selo é um app, com um desenho da sua tela. Clique para abrir o cartão completo.',featH:'Telas de verdade',featP:'Capturas tiradas dos próprios repositórios.',howH:'Como são feitos',aboutH:'Sobre mim',about1:'Sou analista de processos e projetos, com 15 anos de experiência no mercado de seguros. Escrevo especificações, mapeio processos e conduzo projetos.',about2:'Quando uma tarefa toma horas demais, eu crio uma ferramenta para ela. Esses apps nasceram para resolver o trabalho do meu time e viraram produtos que outras pessoas podem usar.',ctaH:'Veja o código',ctaP:'Todos os apps desta página são públicos. Abra uma issue, faça um fork ou só experimente.',ctaB:'Abrir meu GitHub',footLog:'Histórico de alterações',
+ all:'Todos',live:'No ar',open:'Abrir app',code:'Ver código',feat:'O que faz',stk:'Feito com',runs:'Roda em',upd:'Atualizado em',figA:'apps públicos',saveL:'Economia',saveTBD:'A medir',saveH:'Horas economizadas',saveP:'Quanto tempo cada app poupa a cada uso, comparado com fazer à mão. Os números com “~” são estimativas; o com selo “medido” foi cronometrado.',saveM:'medido',figB:'abrem na web com um clique',figC:'tratam arquivos sem enviá-los',none:'Nenhum app nesta categoria.',close:'Fechar',mon:['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],
  how:[['priv','#8cc4a4','Seus arquivos ficam com você','Esses apps leem PDFs e planilhas dentro do navegador e não mandam nada para servidor.'],['live','#d8e3dc','Um link, sem instalar','Publicados no GitHub Pages. Abra o link e comece.'],['win','#c9b98a','Desktop quando precisa','Para o que o navegador não faz, como comandar outros programas.'],['all','#8fb3c0','Código aberto','Código, README e histórico de cada app, públicos no GitHub.']]},
-en:{navApps:'Apps',navFeat:'Screens',navHow:"How they're built",navAbout:'About',navLog:'Changelog',h1:'Twenty-one apps I built to make real work faster',lede:'Tools for PDFs, project planning, testing and reporting. Most open straight in the browser, with no install and no login. All of them are open source on GitHub.',appsH:'The apps',appsP:'Each stamp is an app, with a drawing of its screen. Click to open the full card.',featH:'Real screens',featP:'Screenshots straight from the repositories.',howH:"How they're built",aboutH:'About me',about1:"I'm a process and projects analyst with 15 years of experience in the insurance market. I write specifications, map processes and run projects.",about2:'When a task keeps eating hours, I build a tool for it. These apps started as fixes for my own team’s work and grew into products other people can use.',ctaH:'See the code',ctaP:'Every app on this page is public. Open an issue, fork one or just try it.',ctaB:'Open my GitHub',footLog:'Changelog',
- all:'All',live:'Live',open:'Open app',code:'View code',feat:'What it does',stk:'Built with',runs:'Runs on',upd:'Updated',figA:'public apps',figB:'open on the web in one click',figC:'handle files without uploading them',none:'No apps in this category.',close:'Close',mon:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+en:{navApps:'Apps',navFeat:'Screens',navSave:'Time saved',navHow:"How they're built",navAbout:'About',navLog:'Changelog',h1:'Twenty-one apps I built to make real work faster',lede:'Tools for PDFs, project planning, testing and reporting. Most open straight in the browser, with no install and no login. All of them are open source on GitHub.',appsH:'The apps',appsP:'Each stamp is an app, with a drawing of its screen. Click to open the full card.',featH:'Real screens',featP:'Screenshots straight from the repositories.',howH:"How they're built",aboutH:'About me',about1:"I'm a process and projects analyst with 15 years of experience in the insurance market. I write specifications, map processes and run projects.",about2:'When a task keeps eating hours, I build a tool for it. These apps started as fixes for my own team’s work and grew into products other people can use.',ctaH:'See the code',ctaP:'Every app on this page is public. Open an issue, fork one or just try it.',ctaB:'Open my GitHub',footLog:'Changelog',
+ all:'All',live:'Live',open:'Open app',code:'View code',feat:'What it does',stk:'Built with',runs:'Runs on',upd:'Updated',figA:'public apps',saveL:'Time saved',saveTBD:'To be measured',saveH:'Hours saved',saveP:'How much time each app saves per use, compared with doing it by hand. Figures marked “~” are estimates; the one tagged “measured” was timed.',saveM:'measured',figB:'open on the web in one click',figC:'handle files without uploading them',none:'No apps in this category.',close:'Close',mon:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
  how:[['priv','#8cc4a4','Your files stay with you','These apps read PDFs and spreadsheets inside the browser and send nothing to a server.'],['live','#d8e3dc','One link, no install','Published on GitHub Pages. Open the link and start working.'],['win','#c9b98a','Desktop when it needs to be','For jobs a browser cannot do, like driving other programs.'],['all','#8fb3c0','Open source','Code, README and history for every app, public on GitHub.']]}
 };
 
@@ -403,6 +429,7 @@ function grid(){const T=TX[lang],list=sorted.filter(a=>cat==='all'||a.cat===cat)
  $('#grid').innerHTML=list.length?list.map(a=>{const C=CATS[a.cat];return `<button class="stamp" data-id="${a.id}" style="view-transition-name:s-${a.id}" aria-haspopup="dialog">
   <span class="art">${svg(a)}<span class="foil"></span></span>
   <span class="sbody">${pm(a)}<span class="sname">${a.name}</span><span class="sdesc">${a[lang].d}</span>
+  <span class="ssave${a.save?'':' tbd'}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9V6M6.5 2h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${a.save?a.save[lang]:T.saveTBD}</span>
   <span class="sfoot"><span class="catl">${C[lang]}</span>${a.live?`<span class="live">${T.live}</span>`:`<span class="catl">${PL[a.pl][lang]}</span>`}</span></span></button>`}).join(''):`<p class="empty">${T.none}</p>`}
 let slideIO;
 function feat(){
@@ -418,13 +445,20 @@ function h1(){const el=$('#h1');el.innerHTML=TX[lang].h1.split(' ').map((w,i)=>`
 function texts(){const T=TX[lang];document.documentElement.lang=lang==='pt'?'pt-BR':'en';
  document.querySelectorAll('[data-t]').forEach(el=>{if(T[el.dataset.t])el.textContent=T[el.dataset.t]});
  $('#l-en').setAttribute('aria-pressed',lang==='en');$('#l-pt').setAttribute('aria-pressed',lang==='pt')}
-function render(){texts();h1();figs();chips();grid();feat();how()}
+let barsIO;
+function bars(){const T=TX[lang],has=APPS.filter(a=>a.save).sort((a,b)=>b.save.h-a.save.h||a.name.localeCompare(b.name)),tbd=APPS.filter(a=>!a.save),max=has[0].save.h;
+ const sc=h=>Math.max(4,Math.sqrt(h/max)*100);
+ $('#bars').innerHTML=has.map(a=>`<li><span class="bn">${a.name}</span><span class="bt"><span class="bf" style="--w:${sc(a.save.h).toFixed(1)}%"></span><span class="bl">${a.save[lang]}${a.save.m?`<em>${T.saveM}</em>`:''}</span></span></li>`).join('')+tbd.map(a=>`<li class="tbd"><span class="bn">${a.name}</span><span class="bt"><span class="bl">${T.saveTBD}</span></span></li>`).join('');
+ const ol=$('#bars');if(!motion||!('IntersectionObserver' in window)){ol.classList.add('in');return}
+ barsIO&&barsIO.disconnect();barsIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ol.classList.add('in');barsIO.disconnect()}},{threshold:.15});barsIO.observe(ol)}
+function render(){texts();h1();figs();chips();grid();feat();bars();how()}
 
 const dlg=$('#dlg');
 function openCard(id){const a=APPS.find(x=>x.id===id),T=TX[lang],L=a[lang],d=parse(a.date);
  $('#post').innerHTML=`<button class="close" id="cls" aria-label="${T.close}">×</button>
   <div class="art">${a.shot?`<img src="shots/${a.shot}.webp" alt="${a.name}">`:svg(a)}</div>
   <div class="pinfo"><h3 class="disp" id="dlg-t">${a.name}</h3><p>${L.d}</p>
+   <h4>${T.saveL}</h4><p class="psave">${a.save?a.save[lang]+(a.save.m?` · ${T.saveM}`:''):T.saveTBD}</p>
    <h4>${T.feat}</h4><ul>${L.f.map(f=>`<li>${f}</li>`).join('')}</ul>
    <h4>${T.stk}</h4><div class="tags">${a.stack.map(s=>`<span>${s}</span>`).join('')}</div>
    <p>${T.runs}: ${PL[a.pl][lang]}. ${T.upd} ${d.toLocaleDateString(lang==='pt'?'pt-BR':'en-GB')}.</p>
